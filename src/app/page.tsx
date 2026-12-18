@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { ArrowDown, ArrowRight, ArrowUp, ChevronRight } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import {
@@ -28,7 +27,7 @@ export const metadata = createPageMetadata("Home", siteDescription);
 
 function MoreLink({ href, children }: { href: string; children: string }) {
 	return (
-		<Link
+		<a
 			href={href}
 			className={cn(
 				buttonVariants({ variant: "ghost", size: "sm" }),
@@ -37,18 +36,18 @@ function MoreLink({ href, children }: { href: string; children: string }) {
 		>
 			{children}
 			<ChevronRight className="size-4" />
-		</Link>
+		</a>
 	);
 }
 
 function DriverLink({ name }: { name: string }) {
 	return (
-		<Link
+		<a
 			href={`/drivers/${getDriverRouteSegment(name)}`}
 			className="font-medium underline-offset-4 hover:underline"
 		>
 			{name}
-		</Link>
+		</a>
 	);
 }
 
@@ -89,7 +88,7 @@ export default function HomePage() {
 							</p>
 						</div>
 						<div className="mx-auto grid w-full max-w-3xl grid-cols-1 gap-3 sm:grid-cols-3">
-							<Link
+							<a
 								href="/drivers"
 								className={cn(
 									buttonVariants({ size: "lg", variant: "outline" }),
@@ -97,8 +96,8 @@ export default function HomePage() {
 								)}
 							>
 								Explore Drivers
-							</Link>
-							<Link
+							</a>
+							<a
 								href={latestHref}
 								className={cn(
 									buttonVariants({ size: "lg" }),
@@ -107,8 +106,8 @@ export default function HomePage() {
 							>
 								Latest Ratings
 								<ArrowRight className="size-4" />
-							</Link>
-							<Link
+							</a>
+							<a
 								href="/compare"
 								className={cn(
 									buttonVariants({ size: "lg", variant: "outline" }),
@@ -116,9 +115,9 @@ export default function HomePage() {
 								)}
 							>
 								Compare Ratings
-							</Link>
+							</a>
 						</div>
-						<Link
+						<a
 							href={latestHref}
 							className="group text-muted-foreground hover:text-foreground inline-flex items-center gap-2 text-sm font-medium transition-colors"
 						>
@@ -126,7 +125,7 @@ export default function HomePage() {
 								{latestLabel} ratings are in
 							</span>
 							<ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
-						</Link>
+						</a>
 					</div>
 
 					<RatingCriteria />
@@ -235,13 +234,13 @@ export default function HomePage() {
 								<h3 className="font-semibold">{game.gameName}</h3>
 								<div className="flex flex-wrap gap-2">
 									{game.versions.map((v) => (
-										<Link
+										<a
 											key={`${game.gameName}-${v}`}
 											href={`/games/${getGameRouteSegment(game.gameName)}/${v}`}
 											className="hover:bg-muted inline-flex items-center rounded-full border px-3 py-1 text-xs font-medium transition-colors"
 										>
 											{getVersionLabel(game.gameName, v)}
-										</Link>
+										</a>
 									))}
 								</div>
 							</div>

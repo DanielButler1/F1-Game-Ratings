@@ -110,3 +110,5 @@
     cursor: pointer;
   }
 }
+
+:root { --font-montserrat: "Montserrat"; }

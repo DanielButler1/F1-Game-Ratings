@@ -3,60 +3,20 @@ import {
 	getGameVersions,
 	getAllGames,
 	getGameRouteSegment,
-	resolveGameNameFromRoute,
 	getVersionLabel,
 	getDriverRouteSegment,
-	type Driver,
 } from "@/lib/rankings";
-import type { Metadata } from "next";
-import { createPageMetadata } from "@/lib/seo";
 import { Card } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { cn } from "@/lib/utils";
-import Link from "next/link";
 import { buttonVariants } from "@/components/ui/button";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import type { ReactNode } from "react";
-import { notFound, redirect } from "next/navigation";
 import {
 	Tooltip,
 	TooltipContent,
 	TooltipTrigger,
 } from "@/components/ui/tooltip";
-
-export const revalidate = 86400;
-
-export async function generateMetadata({
-	params,
-}: {
-	params: PageParams;
-}): Promise<Metadata> {
-	try {
-		const resolvedParams = await params;
-		const gameName = resolveGameNameFromRoute(resolvedParams.game);
-		const versionLabel = getVersionLabel(gameName, resolvedParams.patch);
-
-		return createPageMetadata(
-			`${gameName} - ${versionLabel}`,
-			`View driver ratings for ${gameName} ${versionLabel}.`
-		);
-	} catch {
-		return createPageMetadata(
-			"Game Ratings",
-			"View Formula One game driver ratings."
-		);
-	}
-}
-
-export async function generateStaticParams() {
-	const allGames = getAllGames();
-	return allGames.flatMap((game) =>
-		game.versions.map((version) => ({
-			game: getGameRouteSegment(game.gameName),
-			patch: version,
-		}))
-	);
-}
 
 const statColors = {
 	overall: "var(--f1)",
@@ -66,7 +26,6 @@ const statColors = {
 	pace: "#8b5cf6",
 };
 
-type PageParams = Promise<{ game: string; patch: string }>;
 
 function calculateRanking(value: number, maxValue: number): string {
 	if (value === maxValue) return "Best in Class";
@@ -129,7 +88,7 @@ function TopNavButton({
 	return (
 		<Tooltip>
 			<TooltipTrigger asChild>
-				<Link
+				<a
 					href={href}
 					className={cn(
 						buttonVariants({
@@ -140,39 +99,22 @@ function TopNavButton({
 					)}
 				>
 					{content}
-				</Link>
+				</a>
 			</TooltipTrigger>
 			<TooltipContent>{label}</TooltipContent>
 		</Tooltip>
 	);
 }
 
-export default async function GamePage({ params }: { params: PageParams }) {
-	const resolvedParams = await params;
-	let gameName: string;
-	try {
-		gameName = resolveGameNameFromRoute(resolvedParams.game);
-	} catch {
-		notFound();
-	}
-	// redirect() throws, so it must stay outside the try/catch below
-	const canonicalGameRoute = getGameRouteSegment(gameName);
-	if (resolvedParams.game !== canonicalGameRoute) {
-		redirect(`/games/${canonicalGameRoute}/${resolvedParams.patch}`);
-	}
 
-	let drivers: Driver[];
-	try {
-		drivers = getDriverRankings(gameName, resolvedParams.patch);
-	} catch {
-		notFound();
-	}
+export default function GamePage({ gameName, patch }: { gameName: string; patch: string }) {
+	const drivers = getDriverRankings(gameName, patch);
 	const allGames = getAllGames();
 	const currentGameIndex = allGames.findIndex(
 		(g) => g.gameName === gameName
 	);
 	const versions = getGameVersions(gameName);
-	const currentVersionIndex = versions.indexOf(resolvedParams.patch);
+	const currentVersionIndex = versions.indexOf(patch);
 
 	// Previous version or last version of previous game
 	let previousVersion = null;
@@ -212,7 +154,7 @@ export default async function GamePage({ params }: { params: PageParams }) {
 							{gameName}
 						</h1>
 						<p className="text-muted-foreground text-sm">
-							{getVersionLabel(gameName, resolvedParams.patch)}
+							{getVersionLabel(gameName, patch)}
 						</p>
 					</div>
 					<div className="flex w-full justify-end gap-2 sm:w-auto">
@@ -285,12 +227,12 @@ export default async function GamePage({ params }: { params: PageParams }) {
 								<Card key={driver.name} className="gap-0 p-5">
 									<div className="mb-4 flex items-center justify-between gap-3">
 										<h3 className="truncate font-semibold">
-											<Link
+											<a
 												href={`/drivers/${getDriverRouteSegment(driver.name)}`}
 												className="underline-offset-4 hover:underline"
 											>
 												{driver.name}
-											</Link>
+											</a>
 										</h3>
 										<div className="flex items-center gap-2">
 											<span
@@ -337,7 +279,7 @@ export default async function GamePage({ params }: { params: PageParams }) {
 				</div>
 				<div className="grid w-full gap-2 sm:grid-cols-2">
 					{(previousVersion || previousGame) && (
-						<Link
+						<a
 							href={`/games/${getGameRouteSegment(
 								previousGame?.gameName || gameName
 							)}/${previousVersion}`}
@@ -361,10 +303,10 @@ export default async function GamePage({ params }: { params: PageParams }) {
 											previousVersion!
 										)}
 							</span>
-						</Link>
+						</a>
 					)}
 					{(nextVersion || nextGame) && (
-						<Link
+						<a
 							href={`/games/${getGameRouteSegment(
 								nextGame?.gameName || gameName
 							)}/${nextVersion}`}
@@ -388,7 +330,7 @@ export default async function GamePage({ params }: { params: PageParams }) {
 										)}
 							</span>
 							<ChevronRight className="h-4 w-4 shrink-0" />
-						</Link>
+						</a>
 					)}
 				</div>
 			</div>

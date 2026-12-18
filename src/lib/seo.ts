@@ -1,42 +1,36 @@
-import type { Metadata } from "next";
-
 export const siteName = "F1 Driver Ratings Tracker";
 export const siteDescription =
 	"Track and visualise Formula One game driver ratings from F1 2020 through the F1 26 Season Pack.";
 
-// Vercel doesn't set WEBSITE_URL, so its builds fall back to the live domain rather than localhost.
-export function getSiteUrl(): string {
-	return (
-		process.env.WEBSITE_URL ||
-		(process.env.VERCEL ? "https://f1ratings.phaseo.app" : "http://localhost:3000")
-	);
+export function getSiteUrl() {
+	return import.meta.env.VITE_WEBSITE_URL || "https://f1ratings.phaseo.app";
 }
-
-export function getMetadataBase(): URL {
-	return new URL(getSiteUrl());
+export function createPageMetadata(title: string, description: string) {
+	return { title: title + " | " + siteName, description };
 }
-
-/**
- * A page's title and description, also used for its link preview (Open Graph and X's card).
- * Next doesn't copy a page's title into og:title, and a page's openGraph replaces the layout's
- * whole, so every page builds all three here. The preview image is the folder's opengraph-image.tsx.
- */
-export function createPageMetadata(
-	title: string,
-	description: string
-): Metadata {
-	const fullTitle = `${title} | ${siteName}`;
+export function pageHead(
+	{ title, description }: ReturnType<typeof createPageMetadata>,
+	path: string,
+) {
+	const url = getSiteUrl() + path;
+	const image =
+		getSiteUrl() + "/og" + (path === "/" ? "/index" : path) + ".png";
 	return {
-		title: fullTitle,
-		description,
-		openGraph: {
-			siteName,
-			locale: "en_GB",
-			type: "website",
-			url: "./",
-			title: fullTitle,
-			description,
-		},
-		twitter: { card: "summary_large_image", title: fullTitle, description },
+		meta: [
+			{ title },
+			{ name: "description", content: description },
+			{ property: "og:site_name", content: siteName },
+			{ property: "og:type", content: "website" },
+			{ property: "og:locale", content: "en_GB" },
+			{ property: "og:title", content: title },
+			{ property: "og:description", content: description },
+			{ property: "og:url", content: url },
+			{ property: "og:image", content: image },
+			{ name: "twitter:card", content: "summary_large_image" },
+			{ name: "twitter:image", content: image },
+			{ name: "twitter:title", content: title },
+			{ name: "twitter:description", content: description },
+		],
+		links: [{ rel: "canonical", href: url }],
 	};
 }

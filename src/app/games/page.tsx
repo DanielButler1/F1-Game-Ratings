@@ -1,6 +1,4 @@
-import Link from "next/link";
 import { ChevronRight } from "lucide-react";
-import type { Metadata } from "next";
 import {
 	getAllGames,
 	getDriverRankings,
@@ -13,7 +11,7 @@ import { Button } from "@/components/ui/button";
 import { createPageMetadata } from "@/lib/seo";
 import { Page, PageHeader } from "@/components/page";
 
-export const metadata: Metadata = createPageMetadata(
+export const metadata = createPageMetadata(
 	"Games",
 	"Browse every F1 game release and jump into the latest driver ratings for each version."
 );
@@ -59,12 +57,12 @@ export default function GamesPage() {
 										</p>
 									</div>
 									<Button asChild>
-										<Link
+										<a
 											href={`/games/${getGameRouteSegment(game.gameName)}/${latestVersion}`}
 										>
 											Latest Ratings
 											<ChevronRight className="ml-2 h-4 w-4" />
-										</Link>
+										</a>
 									</Button>
 								</div>
 
@@ -113,7 +111,7 @@ export default function GamesPage() {
 										<div className="flex flex-wrap gap-1.5 pt-0.5">
 											{game.versions.map(
 												(version) => (
-												<Link
+												<a
 													key={`${game.gameName}-${version}`}
 													href={`/games/${getGameRouteSegment(game.gameName)}/${version}`}
 													className="inline-flex items-center justify-center rounded-full border px-2.5 py-0.5 text-xs font-semibold transition-colors hover:bg-muted"
@@ -123,7 +121,7 @@ export default function GamesPage() {
 															version,
 															"Base"
 														)}
-													</Link>
+													</a>
 												)
 											)}
 										</div>

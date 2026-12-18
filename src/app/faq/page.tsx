@@ -120,10 +120,9 @@ export default function FAQPage() {
 		</Page>
 	);
 }
-import type { Metadata } from "next";
 import { createPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = createPageMetadata(
+export const metadata = createPageMetadata(
 	"FAQ",
 	"Find answers to common questions about the driver ratings data, scoring, and site behavior."
 );

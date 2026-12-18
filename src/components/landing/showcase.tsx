@@ -1,4 +1,3 @@
-import Link from "next/link";
 import type { ReactNode } from "react";
 import { ArrowRight } from "lucide-react";
 import { RankPill } from "@/components/page";
@@ -25,7 +24,7 @@ function ShowcaseCard({
 	children: ReactNode;
 }) {
 	return (
-		<Link
+		<a
 			href={href}
 			className="group bg-card focus-visible:ring-ring/30 min-w-0 overflow-hidden rounded-[1.75rem] border transition-colors hover:border-zinc-300 focus-visible:ring-2 focus-visible:outline-none dark:hover:border-zinc-700"
 		>
@@ -44,7 +43,7 @@ function ShowcaseCard({
 					<ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
 				</span>
 			</div>
-		</Link>
+		</a>
 	);
 }
 

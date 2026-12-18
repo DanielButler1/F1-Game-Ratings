@@ -145,11 +145,10 @@ export default function AboutPage() {
 		</Page>
 	);
 }
-import type { Metadata } from "next";
 import { createPageMetadata } from "@/lib/seo";
 import { Page, PageHeader } from "@/components/page";
 
-export const metadata: Metadata = createPageMetadata(
+export const metadata = createPageMetadata(
 	"About",
 	"Learn what this F1 driver ratings tracker is, where the data comes from, and how it is maintained."
 );

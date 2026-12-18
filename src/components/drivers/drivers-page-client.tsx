@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useQueryStates, parseAsString, parseAsStringLiteral } from "nuqs";
 import {
 	getAllDrivers,
@@ -114,12 +113,12 @@ export default function DriversPageClient() {
 									<RankPill rank={i + 1} />
 								</TableCell>
 								<TableCell>
-									<Link
+									<a
 										href={`/drivers/${getDriverRouteSegment(stats.name)}`}
 										className="font-medium underline-offset-4 hover:underline"
 									>
 										{stats.name}
-									</Link>
+									</a>
 								</TableCell>
 								<TableCell className="text-muted-foreground hidden md:table-cell">
 									{gameName} · {getVersionLabel(gameName, version, "Base")}

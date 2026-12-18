@@ -1,0 +1,18 @@
+{
+  "name": "f1-game-ratings",
+  "main": "@tanstack/react-start/server-entry",
+  "workers_dev": true,
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "assets": {
+    "binding": "ASSETS"
+  },
+  "routes": [
+    {
+      "pattern": "f1ratings.phaseo.app/*",
+      "zone_name": "phaseo.app"
+    }
+  ]
+}

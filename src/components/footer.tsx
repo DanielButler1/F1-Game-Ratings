@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { Coffee, Github } from "lucide-react";
 import { Logo } from "@/components/header";
 
@@ -30,9 +29,9 @@ export default function Footer() {
 			<div className="mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 lg:px-10">
 				<div className="grid grid-cols-2 gap-8 md:grid-cols-4">
 					<div className="col-span-2 space-y-3">
-						<Link href="/" className="inline-flex" aria-label="F1 Driver Ratings home">
+						<a href="/" className="inline-flex" aria-label="F1 Driver Ratings home">
 							<Logo />
-						</Link>
+						</a>
 						<p className="text-muted-foreground max-w-md text-sm">
 							Track and visualise Formula One game driver ratings
 							from F1 2020 through the F1 26 Season Pack. Compare
@@ -47,12 +46,12 @@ export default function Footer() {
 							<ul className="space-y-2 text-sm">
 								{group.links.map((link) => (
 									<li key={link.href}>
-										<Link
+										<a
 											href={link.href}
 											className="text-muted-foreground hover:text-foreground transition-colors"
 										>
 											{link.label}
-										</Link>
+										</a>
 									</li>
 								))}
 							</ul>
@@ -65,15 +64,15 @@ export default function Footer() {
 						<p>
 							&copy; {new Date().getFullYear()} F1 Driver Ratings
 							by{" "}
-							<Link
+							<a
 								href="https://portfolio.phaseo.app"
 								className="underline underline-offset-4 hover:text-foreground"
 							>
 								Phaseo
-							</Link>
+							</a>
 							. Data sourced from official F1® game releases.
 						</p>
-						<Link
+						<a
 							href="https://coff.ee/phaseo"
 							target="_blank"
 							rel="noopener noreferrer"
@@ -82,8 +81,8 @@ export default function Footer() {
 							title="Buy Me A Coffee"
 						>
 							<Coffee className="size-4" />
-						</Link>
-						<Link
+						</a>
+						<a
 							href="https://github.com/DanielButler1/F1-Game-Ratings"
 							target="_blank"
 							rel="noopener noreferrer"
@@ -92,7 +91,7 @@ export default function Footer() {
 							title="View the Source Code"
 						>
 							<Github className="size-4" />
-						</Link>
+						</a>
 					</div>
 					<p>Not affiliated with Formula 1, EA Sports, or Codemasters.</p>
 				</div>

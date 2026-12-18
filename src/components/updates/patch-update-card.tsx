@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { ChevronDown, ChevronRight, ChevronUp } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -114,10 +113,10 @@ export default function PatchUpdateCard({
 				</div>
 
 				<Button asChild variant="outline" className="sm:self-center">
-					<Link href={patch.href}>
+					<a href={patch.href}>
 						View Patch
 						<ChevronRight className="ml-2 h-4 w-4" />
-					</Link>
+					</a>
 				</Button>
 			</div>
 

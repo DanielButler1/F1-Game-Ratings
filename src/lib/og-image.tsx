@@ -2,7 +2,8 @@ import fs from "node:fs";
 import { createRequire } from "node:module";
 import path from "node:path";
 
-import { ImageResponse } from "next/og";
+import satori from "satori";
+import { Resvg } from "@resvg/resvg-js";
 
 import { getLatestGameAndVersion, getVersionLabel, type Driver } from "@/lib/rankings";
 
@@ -47,7 +48,7 @@ export function latestReleaseLabel(): string {
 	return releaseLabel(gameName, version);
 }
 
-export function ogImage({
+export async function ogImage({
 	section,
 	title,
 	detail,
@@ -67,7 +68,7 @@ export function ogImage({
 	caption?: string;
 }) {
 	const titleSize = title.length > 46 ? 58 : title.length > 28 ? 68 : 80;
-	return new ImageResponse(
+	const svg = await satori(
 		(
 			<div
 				style={{
@@ -165,4 +166,5 @@ export function ogImage({
 		),
 		{ ...OG_SIZE, fonts },
 	);
+	return new Resvg(svg).render().asPng();
 }

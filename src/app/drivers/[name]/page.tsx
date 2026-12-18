@@ -1,74 +1,21 @@
 import { Suspense } from "react";
 import DriverStatsClientWrapper from "@/components/driver-stats-client-wrapper";
-import type { Metadata } from "next";
-import { notFound } from "next/navigation";
 import {
 	getDriverHistory,
 	getAllGames,
 	getLatestGameAndVersion,
-	getAllDrivers,
 	getVersionLabel,
-	getDriverRouteSegment,
-	resolveDriverNameFromRoute,
 } from "@/lib/rankings";
-import { createPageMetadata } from "@/lib/seo";
 import { ChevronUpIcon, ChevronDownIcon } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Page, PageHeader } from "@/components/page";
 
-export const revalidate = 86400;
 
-export async function generateMetadata({
-	params,
-}: {
-	params: Promise<{ name: string }>;
-}): Promise<Metadata> {
-	const { name } = await params;
-	let driverName = name;
-
-	try {
-		driverName = resolveDriverNameFromRoute(name);
-	} catch {
-		driverName = decodeURIComponent(name);
-	}
-
-	return createPageMetadata(
-		driverName,
-		`View ${driverName}'s ratings history across the Formula One game series.`
-	);
-}
-
-export async function generateStaticParams() {
-	const drivers = getAllDrivers();
-
-	return drivers.map((name) => ({
-		name: getDriverRouteSegment(name),
-	}));
-}
-
-export default async function DriverPage({
-	params,
-}: {
-	params: Promise<{ name: string }>;
-}) {
-	const { name } = await params;
-	let resolvedDriverName = name;
-
-	try {
-		resolvedDriverName = resolveDriverNameFromRoute(name);
-	} catch {
-		notFound();
-	}
+export default function DriverPage({ resolvedDriverName }: { resolvedDriverName: string }) {
 	const driverHistory = getDriverHistory(resolvedDriverName);
-
-	if (!driverHistory) {
-		notFound();
-	}
-
 	const games = getAllGames();
 	const latestGame = getLatestGameAndVersion();
 
-	// Server component: pass all data to client components
 	return (
 		<Page>
 			<PageHeader title={resolvedDriverName}>

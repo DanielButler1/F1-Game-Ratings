@@ -38,7 +38,7 @@ npm run dev
 
 ## 🛠️ Tech Stack
 
--   🧱 Next.js for the frontend
+-   🧱 TanStack Start on Cloudflare Workers
 -   🎨 Tailwind CSS for styling
 -   📦 Local JSON files for driver data
 -   📊 Recharts for visualisations
@@ -119,3 +119,7 @@ Found a bug or have a suggestion?
 This is a fan made, unofficial project and is not affiliated with EA, Codemasters, or Formula 1. All game data is used for educational and fan purposes only.
 
 Made with ❤️ by F1 fans for F1 fans.
+
+## Deployment
+
+Cloudflare Workers Builds deploys pushes to `main` using Node 24, `npm run build` and `npm run deploy`. The build regenerates share images from the ratings data. Run `npm run typecheck` and `npm run lint` to check changes. Test the deployed sitemap, pages and share images with `node scripts/smoke.mjs https://f1ratings.phaseo.app`.

@@ -1,7 +1,6 @@
 "use client";
 
-import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { useLocation } from "@tanstack/react-router";
 import { Button } from "./ui/button";
 import { ThemeToggle } from "./theme-toggle";
 import { Menu } from "lucide-react";
@@ -42,7 +41,7 @@ export function Logo() {
 
 export default function Header() {
 	const [isOpen, setIsOpen] = useState(false);
-	const pathname = usePathname();
+	const pathname = useLocation().pathname;
 
 	const isActiveRoute = (href: string) =>
 		pathname === href || pathname.startsWith(`${href}/`);
@@ -50,12 +49,12 @@ export default function Header() {
 	return (
 		<header className="bg-background/85 sticky top-0 z-40 border-b backdrop-blur">
 			<div className="mx-auto flex h-14 w-full max-w-7xl items-center gap-3 px-4 sm:px-6 lg:gap-6 lg:px-10">
-				<Link href="/" className="shrink-0" aria-label="F1 Driver Ratings home">
+				<a href="/" className="shrink-0" aria-label="F1 Driver Ratings home">
 					<Logo />
-				</Link>
+				</a>
 				<nav className="hidden min-w-0 items-center gap-1 text-sm lg:flex">
 					{navigation.map((item) => (
-						<Link
+						<a
 							key={item.href}
 							href={item.href}
 							aria-current={
@@ -68,7 +67,7 @@ export default function Header() {
 							)}
 						>
 							{item.label}
-						</Link>
+						</a>
 					))}
 				</nav>
 				<div className="ml-auto flex items-center gap-1.5 sm:gap-2">
@@ -88,7 +87,7 @@ export default function Header() {
 							<nav className="flex flex-col gap-1 p-3">
 								{navigation.map((item) => (
 									<DrawerClose key={item.href} asChild>
-										<Link
+										<a
 											href={item.href}
 											aria-current={
 												isActiveRoute(item.href)
@@ -102,7 +101,7 @@ export default function Header() {
 											)}
 										>
 											{item.label}
-										</Link>
+										</a>
 									</DrawerClose>
 								))}
 							</nav>

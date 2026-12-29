@@ -1,3 +1,4 @@
+import { AnalyticsChoice } from "./analytics-choice";
 import { Coffee, Github } from "lucide-react";
 import { Logo } from "@/components/header";
 
@@ -93,6 +94,8 @@ export default function Footer() {
 							<Github className="size-4" />
 						</a>
 					</div>
+					<a className="underline underline-offset-4 hover:text-foreground" href="/privacy">Privacy</a>
+					<AnalyticsChoice />
 					<p>Not affiliated with Formula 1, EA Sports, or Codemasters.</p>
 				</div>
 			</div>

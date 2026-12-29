@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>Site analytics</title>
+<script>
+(() => {
+  const section = location.hash.slice(1);
+  if (window === parent || location.hostname !== "f1ratings.phaseo.app" ||
+      navigator.doNotTrack === "1" ||
+      !"home about compare drivers faq games rating-system teams timeline updates".split(" ").includes(section)) return;
+  try {
+    if (localStorage.getItem("f1ratings-ga4-v1") !== "allow") return;
+  } catch {
+    return;
+  }
+  const id = "G-1RFFEH7Z2B";
+  window.dataLayer = [];
+  function gtag() { window.dataLayer.push(arguments); }
+  const settings = {
+    page_location: location.origin + "/" + (section === "home" ? "" : section),
+    page_title: section,
+    page_referrer: "",
+    cookie_domain: "none",
+    cookie_prefix: "f1ratings",
+    cookie_expires: 7776000,
+    cookie_update: false,
+    allow_google_signals: false,
+    allow_ad_personalization_signals: false
+  };
+  // Set defaults before the tag can issue its first page view.
+  for (const [key, value] of Object.entries(settings)) gtag("set", key, value);
+  gtag("consent", "default", {
+    ad_storage: "denied", ad_personalization: "denied",
+    ad_user_data: "denied", analytics_storage: "granted"
+  });
+  gtag("js", new Date());
+  gtag("config", id, settings);
+  // This Google tag already routes to both F1 and All Projects.
+  const script = document.createElement("script");
+  script.async = true;
+  script.src = "https://www.googletagmanager.com/gtag/js?id=" + id;
+  document.head.appendChild(script);
+})();
+</script>
+</html>
